@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yay, my boo! 🐾</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="yes-page">
+  <header class="mini-hero">
+    <h1>HEHEHE YOURE MINE NOW.... 💖</h1>
+    <p>tap/click anywhere to leave a paw print</p>
+  </header>
+
+  <main class="play-area" id="play">
+    <!-- Paw prints appear in this area at your click location -->
+    <div class="paw-layer" aria-hidden="true"></div>
+
+    <!-- Replace the src with your image path -->
+    <img class="feature-img under" src="marriage cert.jpg" alt="Adorable spooky friend" />
+  </main>
+
+  <nav class="back">
+    <a class="link" href="index.html">← back</a>
+  </nav>
+
+  <script>
+    // Drop a paw print where you click/tap
+    const play = document.getElementById('play');
+    const layer = document.querySelector('.paw-layer');
+
+    play.addEventListener('click', (e) => {
+      const rect = play.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const paw = document.createElement('span');
+      paw.className = 'paw';
+      paw.textContent = '🐾';
+      paw.style.left = x + 'px';
+      paw.style.top  = y + 'px';
+      layer.appendChild(paw);
+
+      // fade out old paws to keep things tidy
+      setTimeout(()=> paw.classList.add('fade'), 1200);
+      setTimeout(()=> paw.remove(), 2000);
+    }, { passive: true });
+  </script>
+</body>
+</html>

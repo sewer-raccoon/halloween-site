@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>happy halloween 🎃</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HERO (forces a scroll) -->
+<header class="hero">
+  <h1>happy halloween!</h1>
+  <p class="hint">scroll down… if you dare 👀</p>
+  <img class="background2" src="background2.jpg" alt="background2" aria-hidden="true" />
+</header>
+
+
+
+  <!-- ASK SECTION -->
+  <main id="ask" class="section">
+    <!-- Replace the src with your image path (PNG/JPG/WebP) -->
+    <img class="feature-img" src="7243fd35-7242-4645-a89a-9fe6afe4b4bd.png" alt="Cute spooky Halloween image" />
+
+    <h2>will you be my <span class="boo">boo</span>?</h2>
+
+    <div class="choices">
+      <a class="btn yes" href="yes.html" aria-label="Yes">Yes</a>
+      <a class="btn no" href="#" aria-label="No" onclick="return wrongAnswer(event);">No</a>
+    </div>
+
+    <p id="msg" class="message" aria-live="polite"></p>
+  </main>
+
+  <script>
+    // If they click "No", we scold them a little and convert all options to "Yes"
+    function wrongAnswer(e) {
+      e.preventDefault();
+      const msg = document.getElementById('msg');
+      msg.textContent = 'Wrong answer. 😈 Try again…';
+      document.querySelectorAll('.btn').forEach(b => {
+        b.textContent = 'Yes';
+        b.classList.remove('no');
+        b.classList.add('yes','wiggle');
+        b.setAttribute('href', 'yes.html');
+        b.removeAttribute('onclick');
+      });
+      // little shake on the section for drama
+      document.getElementById('ask').classList.add('shake');
+      setTimeout(()=>document.getElementById('ask').classList.remove('shake'), 600);
+      return false;
+    }
+  </script>
+</body>
+</html>
